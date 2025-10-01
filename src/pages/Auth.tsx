@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { Shirt } from "lucide-react";
+import { logAuthEventToSheets } from "@/integrations/sheets";
 
 const Auth = () => {
   const [email, setEmail] = useState("");
@@ -20,13 +21,13 @@ const Auth = () => {
     // Check if user is already logged in
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session) {
-        navigate("/dashboard");
+        navigate("/");
       }
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (session) {
-        navigate("/dashboard");
+        navigate("/");
       }
     });
 
@@ -41,7 +42,7 @@ const Auth = () => {
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/dashboard`,
+        emailRedirectTo: `${window.location.origin}/`,
       },
     });
 
@@ -52,6 +53,8 @@ const Auth = () => {
         description: error.message,
       });
     } else {
+      // Log to Google Sheets (client-side webhook)
+      void logAuthEventToSheets({ event: "signup", email });
       toast({
         title: "Success!",
         description: "Check your email to confirm your account.",
@@ -76,6 +79,9 @@ const Auth = () => {
         title: "Error",
         description: error.message,
       });
+    } else {
+      void logAuthEventToSheets({ event: "signin", email });
+      navigate("/");
     }
 
     setLoading(false);
