@@ -14,7 +14,66 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      clothes: {
+        Row: {
+          clothing_type: Database["public"]["Enums"]["clothing_type"]
+          color: string
+          created_at: string
+          id: string
+          image_url: string
+          occasion: Database["public"]["Enums"]["occasion"]
+          season: Database["public"]["Enums"]["season"]
+          user_id: string
+        }
+        Insert: {
+          clothing_type: Database["public"]["Enums"]["clothing_type"]
+          color: string
+          created_at?: string
+          id?: string
+          image_url: string
+          occasion: Database["public"]["Enums"]["occasion"]
+          season: Database["public"]["Enums"]["season"]
+          user_id: string
+        }
+        Update: {
+          clothing_type?: Database["public"]["Enums"]["clothing_type"]
+          color?: string
+          created_at?: string
+          id?: string
+          image_url?: string
+          occasion?: Database["public"]["Enums"]["occasion"]
+          season?: Database["public"]["Enums"]["season"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      outfits: {
+        Row: {
+          clothes_ids: string[]
+          created_at: string
+          id: string
+          occasion: Database["public"]["Enums"]["occasion"]
+          outfit_image_url: string
+          user_id: string
+        }
+        Insert: {
+          clothes_ids: string[]
+          created_at?: string
+          id?: string
+          occasion: Database["public"]["Enums"]["occasion"]
+          outfit_image_url: string
+          user_id: string
+        }
+        Update: {
+          clothes_ids?: string[]
+          created_at?: string
+          id?: string
+          occasion?: Database["public"]["Enums"]["occasion"]
+          outfit_image_url?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +82,16 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      clothing_type:
+        | "shirt"
+        | "pants"
+        | "dress"
+        | "shoes"
+        | "jacket"
+        | "accessory"
+        | "other"
+      occasion: "casual" | "formal" | "party" | "sports" | "work"
+      season: "spring" | "summer" | "fall" | "winter" | "all"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +218,18 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      clothing_type: [
+        "shirt",
+        "pants",
+        "dress",
+        "shoes",
+        "jacket",
+        "accessory",
+        "other",
+      ],
+      occasion: ["casual", "formal", "party", "sports", "work"],
+      season: ["spring", "summer", "fall", "winter", "all"],
+    },
   },
 } as const

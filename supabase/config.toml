@@ -1,1 +1,4 @@
 project_id = "bupytfmjfnthiscnrlab"
+
+[functions.generate-outfit]
+verify_jwt = true
